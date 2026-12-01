@@ -54,7 +54,9 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
     <!-- Intro -->
     <section id="view-intro" class="view view-intro" aria-labelledby="intro-title">
       <div class="intro-band">
+        <div class="intro-glow" aria-hidden="true"></div>
         <div class="wrap">
+          <div id="intro-art" class="intro-art" aria-hidden="true"></div>
           <h1 id="intro-title" class="intro-title">Am I Ready to Buy?</h1>
           <p class="intro-sub">The Homebuyer Readiness Assessment</p>
         </div>
@@ -74,7 +76,8 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
     </section>
 
     <!-- Questions -->
-    <section id="view-question" class="view" hidden>
+    <section id="view-question" class="view view-stage has-photo" hidden>
+      <div id="q-photo" class="q-photo" aria-hidden="true"></div>
       <div class="wrap">
         <div class="progress-row">
           <p id="progress-text" class="progress-text">Question 1 of 9</p>
@@ -84,26 +87,37 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
           </div>
         </div>
 
-        <form id="question-form" novalidate>
-          <fieldset id="question-fieldset" aria-describedby="question-hint question-error">
-            <legend>
-              <h2 id="question-title" class="question-title" tabindex="-1"></h2>
-            </legend>
-            <p id="question-hint" class="hint"></p>
-            <div id="options" class="options"></div>
-            <p id="question-error" class="field-error" role="alert"></p>
-          </fieldset>
-          <div class="nav-row">
-            <button type="button" id="back-btn" class="btn btn-quiet">Back</button>
-            <button type="submit" id="next-btn" class="btn btn-primary">Next</button>
+        <div id="q-card" class="q-card">
+          <div class="q-body">
+          <div class="q-head">
+            <div id="question-art" class="q-art" aria-hidden="true"></div>
+            <p id="question-eyebrow" class="q-eyebrow"></p>
           </div>
-        </form>
+          <form id="question-form" novalidate>
+            <fieldset id="question-fieldset" aria-describedby="question-hint question-error">
+              <legend>
+                <h2 id="question-title" class="question-title" tabindex="-1"></h2>
+              </legend>
+              <p id="question-hint" class="hint"></p>
+              <div id="options" class="options"></div>
+              <p id="question-error" class="field-error" role="alert"></p>
+            </fieldset>
+            <div class="nav-row">
+              <button type="button" id="back-btn" class="btn btn-quiet">Back</button>
+              <button type="submit" id="next-btn" class="btn btn-primary">Next</button>
+            </div>
+            <p class="key-hint" aria-hidden="true">Tip: press the letter of your answer.</p>
+          </form>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Report gate: name + email -->
-    <section id="view-gate" class="view" hidden aria-labelledby="gate-title">
+    <section id="view-gate" class="view view-stage" hidden aria-labelledby="gate-title">
       <div class="wrap">
+        <div class="q-card">
+        <div id="gate-art" class="badge-art" aria-hidden="true"></div>
         <h2 id="gate-title" class="gate-title" tabindex="-1">Your Homebuyer Readiness Report is ready!</h2>
         <p class="lede-small">Enter your first name and email to get your report. It includes your readiness pathway, what it means, and recommended next steps based on your answers.</p>
 
@@ -146,6 +160,7 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
           </p>
           <button type="button" id="edit-answers-btn" class="btn-link">Change my answers</button>
         </form>
+        </div>
       </div>
     </section>
 
@@ -173,6 +188,7 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
     <!-- Done: confirmation only. Results are delivered by email, never shown here. -->
     <section id="view-done" class="view" hidden aria-labelledby="done-title">
       <div class="wrap">
+        <div id="done-art" class="badge-art" aria-hidden="true"></div>
         <h2 id="done-title" class="gate-title" tabindex="-1">Your personalized Homebuyer Readiness Report is on its way!</h2>
         <p class="lede-small">Check your inbox for your results and recommended next steps.</p>
         <p class="fine">Don't see it in a few minutes? Check your spam or promotions folder.</p>
@@ -245,8 +261,8 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
   <script src="js/assessment.js"></script>
   <script src="js/app.js"></script>
 <script>
-  /* Lead tracking: tells Google Analytics when someone sees their result and when they send their contact info */
-  (function(){if(!window.MutationObserver)return;function watch(id,ev,params){var el=document.getElementById(id);if(!el)return;var sent=false;new MutationObserver(function(){if(!sent&&!el.hidden){sent=true;if(typeof gtag==='function'){gtag('event',ev,params);}}}).observe(el,{attributes:true,attributeFilter:['hidden']});}watch('view-result','quiz_complete',{quiz_name:'ready_to_buy'});watch('view-done','generate_lead',{form_name:'ready_to_buy_assessment'});})();
+  /* Lead tracking: tells Google Analytics and the Meta Pixel when someone finishes the questions and when they send their contact info */
+  (function(){if(!window.MutationObserver)return;function watch(id,ev,params,fb){var el=document.getElementById(id);if(!el)return;var sent=false;new MutationObserver(function(){if(!sent&&!el.hidden){sent=true;if(typeof gtag==='function'){gtag('event',ev,params);}if(typeof fbq==='function'){fb();}}}).observe(el,{attributes:true,attributeFilter:['hidden']});}watch('view-gate','quiz_complete',{quiz_name:'ready_to_buy'},function(){fbq('trackCustom','QuizComplete',{quiz_name:'ready_to_buy'});});watch('view-done','generate_lead',{form_name:'ready_to_buy_assessment'},function(){fbq('track','Lead',{content_name:'ready_to_buy_assessment'});});})();
   </script>
   </body>
 </html>
