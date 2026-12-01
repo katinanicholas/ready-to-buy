@@ -23,6 +23,7 @@
 
   function $(id) { return document.getElementById(id); }
 
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var views = ['intro', 'question', 'gate', 'sending', 'error', 'done', 'result'];
 
   // ---------------------------------------------------------------- setup
@@ -89,7 +90,7 @@
       if (opts.replace) history.replaceState(st, '');
       else history.pushState(st, '');
     }
-    window.scrollTo(0, 0);
+    if (!opts.smooth) window.scrollTo(0, 0);
   }
 
   function focusEl(el) { if (el) { el.focus({ preventScroll: true }); } }
@@ -98,6 +99,106 @@
     var s = $('sr-status');
     s.textContent = '';
     setTimeout(function () { s.textContent = msg; }, 50);
+  }
+
+
+  // ---------------------------------------------------------------- illustrations
+  // Line drawings that draw themselves in. Brand teal and brass only.
+  var SVG_OPEN = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">';
+  function d(path, cls) { return '<path pathLength="1" class="' + (cls || 'ln') + '" d="' + path + '"/>'; }
+  var ART = {
+    q1: d('M9 31 32 12l23 19') + d('M15 27v25h34V27') + d('M32 45c-6-3.8-9-7-9-10.4a4.4 4.4 0 0 1 9-1.2 4.4 4.4 0 0 1 9 1.2C41 38 38 41.2 32 45z', 'ac'),
+    q2: d('M12 16h40a3 3 0 0 1 3 3v31a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3z') + d('M9 26h46') + d('M21 10v10M43 10v10') + d('M24 39l6 6 11-12', 'ac'),
+    q3: d('M19 8h26a3 3 0 0 1 3 3v40a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z') + d('M23 19h18M23 27h18M23 35h10') + d('M38 46l4 4 8-9', 'ac'),
+    q4: d('M10 20h40a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5z') + d('M12 20l26-9 4 9') + d('M41 31h14v10H41a5 5 0 0 1 0-10z', 'ac'),
+    q5: d('M14 22c0-3 8-5 18-5s18 2 18 5-8 5-18 5-18-2-18-5z') + d('M14 22v8c0 3 8 5 18 5s18-2 18-5v-8') + d('M14 30v8c0 3 8 5 18 5s18-2 18-5v-8') + d('M14 38v8c0 3 8 5 18 5s18-2 18-5v-8', 'ac'),
+    q6: d('M10 46a22 22 0 0 1 44 0') + d('M16 46h-6M54 46h-6M32 24v-6M18 32l-4-4M46 32l4-4') + d('M32 46l9-13', 'ac'),
+    q7: d('M32 56s-15-14-15-27a15 15 0 0 1 30 0c0 13-15 27-15 27z') + d('M32 34a5 5 0 1 0 0-10 5 5 0 0 0 0 10z', 'ac') + d('M18 56h28'),
+    q8: d('M32 8l20 7v15c0 13-9 21-20 26-11-5-20-13-20-26V15z') + d('M27 26a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V35', 'ac') + d('M32 41v.5', 'ac'),
+    q9: d('M32 56a24 24 0 1 0 0-48 24 24 0 0 0 0 48z') + d('M41 23l-5 13-13 5 5-13z', 'ac') + d('M32 12v3M32 49v3M12 32h3M49 32h3'),
+    badge: d('M32 56a24 24 0 1 0 0-48 24 24 0 0 0 0 48z') + d('M21 33l7 7 15-16', 'ac'),
+    mail: d('M10 18h44a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V21a3 3 0 0 1 3-3z') + d('M8 20l24 17 24-17', 'ac')
+  };
+  // Intro: a simple house outline; a gold key slides into the door lock, turns once, and the doorway warms.
+  var KEY_PATHS =
+    '<path fill="url(#hkGold)" fill-rule="evenodd" d="M5.4 6.6h35v2.8h-35a1.4 1.4 0 0 1 0-2.8zM6 9.2h3.2v3.6H6zM11.2 9.2h2.6v2.6h-2.6zM40 5h3.4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H40zM51.4.6a7.4 7.4 0 1 1 0 14.8 7.4 7.4 0 0 1 0-14.8zm0 3.9a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>' +
+    '<path d="M7 7.3h32" stroke="#FFF6DC" stroke-opacity=".55" stroke-width=".6" stroke-linecap="round"/>';
+  function buildUnlock(el) {
+    if (!el) return;
+    el.innerHTML =
+      '<svg class="hk-art" viewBox="0 0 96 76" fill="none" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="hkGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DEA8"/><stop offset=".5" stop-color="#D4A962"/><stop offset="1" stop-color="#9C7434"/></linearGradient>' +
+          '<radialGradient id="hkWarm" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#D4A962" stop-opacity=".35"/></radialGradient>' +
+          '<clipPath id="hkClip"><rect x="52.6" y="40" width="60" height="40"/></clipPath>' +
+        '</defs>' +
+        '<rect class="hk-glow" x="44" y="52" width="12" height="20" rx="1" fill="url(#hkWarm)"/>' +
+        '<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path class="hk-ln" pathLength="1" d="M6 36 37 10l31 26"/>' +
+          '<path class="hk-ln" pathLength="1" d="M14 30v42h46V30"/>' +
+          '<path class="hk-ln" pathLength="1" d="M44 72V52h12v20"/>' +
+          '<path class="hk-ln" pathLength="1" d="M2 72h64"/>' +
+        '</g>' +
+        '<g clip-path="url(#hkClip)"><g transform="translate(52.6 55.8) scale(.78)">' +
+          '<g class="hk-slide"><g class="hk-turn">' + KEY_PATHS + '</g></g>' +
+        '</g></g>' +
+      '</svg>';
+    var art = el.firstChild;
+    void art.getBoundingClientRect();
+    art.classList.add('play');
+  }
+
+  // Full-quality photos from Katina's Canva set (1.png is the intro photo).
+  var PHOTO_FILE = { q1: '2.png', q2: '3.png', q3: '4.png', q4: '5.png', q5: '6.png', q6: '7.png', q7: '8.png', q8: '9.png', q9: '10.png' };
+  function photoSrc(id) { return 'img/' + PHOTO_FILE[id]; }
+  var preloaded = {};
+  function preloadPhoto(i) {
+    var q = Q[i];
+    if (!q || preloaded[q.id]) return;
+    preloaded[q.id] = true;
+    var im = new Image(); im.src = photoSrc(q.id);
+  }
+  // Where each photo's subject sits, so cropping keeps people in frame on phones and computers.
+  // On wide screens the card sits on the side that keeps each photo's people in view.
+  var PHOTO_CARD_RIGHT = ['q8', 'q9'];
+  var PHOTO_FOCUS = { q1: '50% 55%', q2: '52% 78%', q3: '66% 40%', q4: '45% 35%', q5: '52% 60%', q6: '68% 50%', q7: '35% 55%', q8: '40% 35%', q9: '62% 35%' };
+
+  function setArt(el, key) {
+    if (!el || !ART[key]) return;
+    el.innerHTML = SVG_OPEN + ART[key] + '</svg>';
+    el.classList.remove('draw');
+    void el.offsetWidth; // restart the draw-in animation
+    el.classList.add('draw');
+  }
+  function replay(el, cls) {
+    if (!el) return;
+    el.classList.remove('enter-next', 'enter-back', 'enter-up', 'photo-in');
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  // Photos cross-fade: the next one fades in on top of the last, so the screen never goes blank.
+  function setPhoto(id) {
+    var box = $('q-photo');
+    if (!box) return;
+    var src = photoSrc(id);
+    var current = box.querySelector('img.is-on');
+    if (current && current.getAttribute('src') === src) return;
+    var img = new Image();
+    img.alt = '';
+    img.decoding = 'async';
+    img.style.objectPosition = PHOTO_FOCUS[id] || '50% 50%';
+    var reveal = function () {
+      box.appendChild(img);
+      void img.offsetWidth;
+      img.classList.add('is-on');
+      box.querySelectorAll('img').forEach(function (old) {
+        if (old !== img) { old.classList.remove('is-on'); setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 900); }
+      });
+    };
+    img.onload = reveal;
+    img.onerror = reveal;
+    img.src = src;
   }
 
   // ---------------------------------------------------------------- questions
@@ -111,6 +212,11 @@
     bar.setAttribute('aria-valuetext', 'Question ' + n + ' of ' + TOTAL);
     $('progress-fill').style.width = (n / TOTAL * 100).toFixed(2) + '%';
 
+    setPhoto(q.id);
+    preloadPhoto(state.index + 1); preloadPhoto(state.index + 2);
+    $('view-question').classList.toggle('card-right', PHOTO_CARD_RIGHT.indexOf(q.id) !== -1);
+    $('question-eyebrow').textContent = q.label;
+    setArt($('question-art'), q.id);
     $('question-title').textContent = q.prompt;
     $('question-hint').textContent = q.multi ? 'Choose all that apply.' : '';
     clearQuestionError();
@@ -118,9 +224,10 @@
     var box = $('options');
     box.innerHTML = '';
     var saved = state.answers[q.id];
-    q.options.forEach(function (opt) {
+    q.options.forEach(function (opt, i) {
       var label = document.createElement('label');
       label.className = 'option' + (q.multi ? ' option-multi' : '');
+      label.style.setProperty('--i', String(i));
       var input = document.createElement('input');
       input.type = q.multi ? 'checkbox' : 'radio';
       input.name = q.id;
@@ -151,7 +258,16 @@
     if (q.multi) state.answers[q.id] = checked;
     else state.answers[q.id] = checked[0];
     clearQuestionError();
+    if (!q.multi && checked.length) {
+      // One question at a time: a single-choice answer moves on by itself after a short pause.
+      var at = state.index;
+      clearTimeout(advanceTimer);
+      advanceTimer = setTimeout(function () {
+        if (state.view === 'question' && state.index === at && currentAnswered()) advance();
+      }, 480);
+    }
   }
+  var advanceTimer = null;
 
   function clearQuestionError() {
     $('question-error').textContent = '';
@@ -164,12 +280,30 @@
     return q.multi ? Array.isArray(v) && v.length > 0 : typeof v === 'string';
   }
 
-  function goToQuestion(i, opts) {
-    state.index = i;
-    show('question', opts);
-    renderQuestion();
-    focusEl($('question-title'));
-    announce('Question ' + (i + 1) + ' of ' + TOTAL);
+  var swapTimer = null;
+  function goToQuestion(i, opts, dir) {
+    clearTimeout(advanceTimer);
+    clearTimeout(swapTimer);
+    var card = $('q-card');
+    var already = state.view === 'question' && !$('view-question').hidden;
+    var finish = function () {
+      state.index = i;
+      show('question', Object.assign({ smooth: already }, opts || {}));
+      renderQuestion();
+      card.classList.remove('leave-next', 'leave-back');
+      replay(card, dir === 'back' ? 'enter-back' : 'enter-next');
+      focusEl($('question-title'));
+      announce('Question ' + (i + 1) + ' of ' + TOTAL);
+    };
+    if (already && !reduceMotion) {
+      card.classList.remove('enter-next', 'enter-back', 'enter-up');
+      card.classList.add(dir === 'back' ? 'leave-back' : 'leave-next');
+      setPhoto(Q[i].id);
+      if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+      swapTimer = setTimeout(finish, 220);
+    } else {
+      finish();
+    }
   }
 
   function onNext(e) {
@@ -182,13 +316,18 @@
       focusEl(first);
       return;
     }
+    advance();
+  }
+
+  function advance() {
+    clearTimeout(advanceTimer);
     if (state.index < TOTAL - 1) goToQuestion(state.index + 1);
     else goToGate();
   }
 
   function onBack() {
     if (state.index === 0) { show('intro'); focusEl($('intro-title')); return; }
-    goToQuestion(state.index - 1);
+    goToQuestion(state.index - 1, null, 'back');
   }
 
   // ---------------------------------------------------------------- gate
@@ -198,6 +337,8 @@
     state.report = A.buildReport(v.answers);
     if (!state.submissionId) state.submissionId = newId();
     show('gate', opts);
+    setArt($('gate-art'), 'badge');
+    replay($('view-gate').querySelector('.q-card'), 'enter-up');
     focusEl($('gate-title'));
     maybeRenderTurnstile();
   }
@@ -408,6 +549,7 @@
   function showDone() {
     renderCta($('done-cta-slot'), $('done-cta-support'));
     show('done', { replace: true });
+    setArt($('done-art'), 'mail');
     focusEl($('done-title'));
   }
 
@@ -526,6 +668,22 @@
   $('retry-btn').addEventListener('click', function () { if (!state.submitting) send(); });
     $('restart-btn').addEventListener('click', function () { show('intro'); focusEl($('intro-title')); });
 
+  // Keyboard: press A-E to pick an answer, as on Typeform.
+  document.addEventListener('keydown', function (e) {
+    if (state.view !== 'question' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && ((t.tagName === 'INPUT' && t.type === 'text') || t.tagName === 'TEXTAREA')) return;
+    var k = (e.key || '').toUpperCase();
+    if (!/^[A-E]$/.test(k)) return;
+    var input = $('options').querySelector('input[value="' + k + '"]');
+    if (!input) return;
+    e.preventDefault();
+    if (input.type === 'checkbox') input.checked = !input.checked;
+    else input.checked = true;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    focusEl(input);
+  });
+
   // Browser back button moves through the quiz instead of leaving the page.
   window.addEventListener('popstate', function (e) {
     var st = e.state;
@@ -541,5 +699,10 @@
 
   applyConfigText();
   showTestBanner();
+  buildUnlock($('intro-art'));
+  // Load the first photos in the background; the rest load a step ahead as the visitor goes.
+  window.addEventListener('load', function () {
+    preloadPhoto(0); preloadPhoto(1);
+  });
   history.replaceState({ view: 'intro', index: 0 }, '');
 })();
