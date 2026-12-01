@@ -421,15 +421,211 @@ legend { padding: 0; margin: 0 0 .5rem; width: 100%; }
 }
 .footer-brand .brand-divider { background: var(--line); }
 
+/* ------------------------------------------------------------------
+   Card-by-card experience: one question at a time, with controlled motion.
+   Every movement has a job: show progress, confirm a choice, or guide the eye.
+   ------------------------------------------------------------------ */
+:root { --ease-out: cubic-bezier(.22, 1, .36, 1); }
+
+/* Line drawings that draw themselves in */
+.q-art svg, .intro-art svg, .badge-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.draw .ln, .draw .ac { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s var(--ease-out) forwards; }
+.draw .ac { stroke: var(--brass); animation-delay: .45s; }
+.draw path:nth-child(2) { animation-delay: .15s; }
+.draw path:nth-child(3) { animation-delay: .3s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Intro: a living hero */
+.intro-band { position: relative; overflow: hidden; }
+.intro-band .wrap { position: relative; }
+.intro-glow {
+  position: absolute; inset: -40% -20% auto auto;
+  width: 34rem; height: 34rem; border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,150,74,.32) 0%, rgba(196,150,74,0) 65%);
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+/* Intro: simple house, gold key slides in and turns once */
+.intro-art { width: 6rem; margin-bottom: 1.25rem; }
+.hk-art { width: 100%; height: auto; display: block; overflow: visible; }
+.hk-art .hk-ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.hk-art .hk-glow { opacity: 0; }
+.hk-art .hk-slide { opacity: 0; }
+.hk-art .hk-turn { transform-box: fill-box; transform-origin: center; }
+.hk-art.play .hk-ln { animation: draw 1.2s var(--ease-soft, ease-out) forwards; }
+.hk-art.play .hk-ln:nth-child(2) { animation-delay: .15s; }
+.hk-art.play .hk-ln:nth-child(3) { animation-delay: .35s; }
+.hk-art.play .hk-ln:nth-child(4) { animation-delay: .25s; }
+.hk-art.play .hk-slide { animation: hkSlide 1.2s cubic-bezier(.25,.8,.25,1) .8s both; }
+.hk-art.play .hk-turn { animation: hkTurn .9s cubic-bezier(.45,0,.25,1) 2.1s both; }
+.hk-art.play .hk-glow { animation: hkGlow 1.4s ease 2.5s both; }
+@keyframes hkSlide { from { opacity: 0; transform: translateX(56px); } 30% { opacity: 1; } to { opacity: 1; transform: translateX(-9px); } }
+@keyframes hkTurn { 0% { transform: scaleY(1); } 50% { transform: scaleY(.45); } 100% { transform: scaleY(1); } }
+@keyframes hkGlow { from { opacity: 0; } to { opacity: .9; } }
+@keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-6rem, 4rem) scale(1.15); } }
+.intro-title { animation: rise .8s var(--ease-out) .1s both; }
+.intro-sub { animation: rise .8s var(--ease-out) .3s both; }
+.intro-body > * { animation: rise .7s var(--ease-out) both; }
+.intro-body > *:nth-child(1) { animation-delay: .45s; }
+.intro-body > *:nth-child(2) { animation-delay: .55s; }
+.intro-body > *:nth-child(3) { animation-delay: .65s; }
+.intro-body > *:nth-child(4) { animation-delay: .75s; }
+.intro-body > *:nth-child(5) { animation-delay: .85s; }
+.intro-body > *:nth-child(6) { animation-delay: .95s; }
+/* The three report benefits become cards that arrive one after another */
+.intro-list { display: grid; gap: .625rem; }
+.intro-list li {
+  padding: .875rem 1rem .875rem 1.125rem;
+  background: var(--teal-tint);
+  border-left: 3px solid var(--brass);
+  border-radius: 10px;
+  transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+.intro-list li::before { display: none; }
+.intro-list li:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(18,52,50,.10); }
+.intro-list li { animation: rise .6s var(--ease-out) both; }
+.intro-list li:nth-child(1) { animation-delay: .8s; }
+.intro-list li:nth-child(2) { animation-delay: .92s; }
+.intro-list li:nth-child(3) { animation-delay: 1.04s; }
+@keyframes riseSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Buttons lift and respond */
+.btn { transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), background-color .2s, border-color .2s; }
+.btn-primary:hover, .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26,71,68,.22); }
+.btn:active { transform: translateY(0) scale(.98); box-shadow: none; }
+#start-btn { position: relative; overflow: hidden; }
+#start-btn::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 40%;
+  left: -60%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.28), rgba(255,255,255,0));
+  animation: sheen 3.6s ease-in-out 1.6s infinite;
+}
+@keyframes sheen { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+/* The stage behind the cards */
+.view-stage { background: var(--teal-tint); }
+.q-card {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 1.5rem 1.25rem 1.25rem;
+  box-shadow: 0 1px 2px rgba(18,52,50,.06), 0 14px 40px rgba(18,52,50,.10);
+  border-top: 4px solid var(--brass);
+}
+:root { --ease-soft: cubic-bezier(.25, .8, .25, 1); --ease-in-soft: cubic-bezier(.4, 0, 1, 1); }
+.q-card { will-change: transform, opacity; }
+.enter-next { animation: inRight .5s var(--ease-soft) both; }
+.enter-back { animation: inLeft .5s var(--ease-soft) both; }
+.enter-up { animation: inUp .6s var(--ease-out) both; }
+.leave-next { transition: opacity .22s var(--ease-in-soft), transform .22s var(--ease-in-soft); opacity: 0; transform: translateX(-18px); }
+.leave-back { transition: opacity .22s var(--ease-in-soft), transform .22s var(--ease-in-soft); opacity: 0; transform: translateX(18px); }
+@keyframes inRight { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes inLeft { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+@keyframes inUp { from { opacity: 0; transform: translateY(32px) scale(.97); } to { opacity: 1; transform: none; } }
+
+.q-head { display: flex; align-items: center; gap: .875rem; margin-bottom: .875rem; }
+.q-art {
+  flex: none; width: 3.5rem; height: 3.5rem; padding: .55rem;
+  border-radius: 50%; background: var(--teal-tint); color: var(--teal);
+}
+.q-eyebrow {
+  margin: 0; font-size: .8125rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--brass-deep);
+}
+
+/* Progress: thicker, brass, with a moving sheen */
+.progress { height: 8px; border-radius: 4px; background: #D9E3E0; }
+.progress-fill {
+  position: relative; border-radius: 4px;
+  background: linear-gradient(90deg, var(--teal), #2C6B66);
+  transition: width .6s var(--ease-out);
+}
+.progress-fill::after {
+  content: ''; position: absolute; right: -2px; top: 50%;
+  width: 14px; height: 14px; margin-top: -7px; border-radius: 50%;
+  background: var(--brass); box-shadow: 0 0 0 4px rgba(196,150,74,.25);
+}
+
+/* Answer cards */
+.option {
+  border-radius: 12px;
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), border-color .2s, background-color .2s;
+  animation: riseSoft .45s var(--ease-soft) both;
+  animation-delay: calc(.14s + var(--i, 0) * .05s);
+}
+.option:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(18,52,50,.10); }
+.option:has(input:checked) { animation: pick .35s var(--ease-out); }
+.option input:checked + .letter { animation: pop .35s var(--ease-out); }
+@keyframes pick { 0% { transform: scale(1); } 40% { transform: scale(1.02); } 100% { transform: scale(1); } }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+.key-hint { margin: 1rem 0 0; font-size: .8125rem; color: var(--muted); text-align: center; }
+@media (hover: none) { .key-hint { display: none; } }
+
+/* Report-ready and sent moments */
+.badge-art { width: 4.5rem; height: 4.5rem; color: var(--teal); margin-bottom: 1rem; }
+.badge-art.draw svg { animation: pop .6s var(--ease-out) both; }
+#view-done .wrap > *:not(.badge-art) { animation: rise .7s var(--ease-out) .35s both; }
+
+/* Photos: a real moment for every question, as Typeform does */
+.intro-band {
+  background:
+    linear-gradient(180deg, rgba(26,71,68,.90) 0%, rgba(26,71,68,.80) 100%),
+    url('../img/1.png') center 35% / cover no-repeat,
+    var(--teal);
+}
+/* Phones: the photo runs edge to edge across the top, and the card overlaps it */
+.view-stage.has-photo { position: relative; padding-top: 0; }
+.q-photo { position: relative; height: 12.5rem; overflow: hidden; background: var(--teal); }
+.q-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  opacity: 0; transform: scale(1.04);
+  transition: opacity .8s ease, transform 1.6s var(--ease-out);
+}
+.q-photo img.is-on { opacity: 1; transform: scale(1); }
+.q-photo::after { z-index: 1;
+
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(26,71,68,.05) 40%, rgba(26,71,68,.45) 100%);
+}
+.view-stage.has-photo .wrap { position: relative; margin-top: -3.25rem; }
+.view-stage.has-photo .progress-text { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+
+
 /* Wider screens */
 @media (min-width: 720px) {
   body { font-size: 1.125rem; }
+  .intro-art { width: 7rem; }
   .intro-band { padding: 4.5rem 0 4.25rem; }
   .view { padding: 3rem 0 4rem; }
   .pair { grid-template-columns: 1fr 1fr; }
   .btn-cta { width: auto; }
   .nav-row .btn { flex: none; min-width: 8rem; }
   .nav-row .btn-primary { min-width: 12rem; }
+  .q-card { padding: 2.25rem 2.5rem 1.75rem; }
+  .intro-band {
+    background:
+      linear-gradient(90deg, rgba(26,71,68,.97) 0%, rgba(26,71,68,.88) 45%, rgba(26,71,68,.30) 100%),
+      url('../img/1.png') center 35% / cover no-repeat,
+      var(--teal);
+  }
+  .q-photo { height: 15rem; }
+  .view-intro { padding: 0; }
+  .q-art { width: 4rem; height: 4rem; }
+}
+
+/* Computers: the photo fills the whole stage, and the card floats beside the people in it */
+@media (min-width: 1000px) {
+  .view-stage.has-photo { min-height: calc(100vh - 3.5rem); padding: 2.5rem 0 3rem; }
+  .q-photo { position: fixed; inset: 0; height: auto; z-index: 0; }
+  .view-stage.has-photo .wrap { z-index: 1; }
+  .site-header, .site-footer { position: relative; z-index: 2; }
+  .site-footer { background: var(--paper); }
+  .q-photo::after { background: linear-gradient(90deg, rgba(18,52,50,.55) 0%, rgba(18,52,50,.15) 45%, rgba(18,52,50,0) 70%); }
+  .card-right .q-photo::after { background: linear-gradient(270deg, rgba(18,52,50,.55) 0%, rgba(18,52,50,.15) 45%, rgba(18,52,50,0) 70%); }
+  .view-stage.has-photo .wrap { margin: 0 0 0 max(2.5rem, calc((100vw - 76rem) / 2)); max-width: 36rem; }
+  .card-right.view-stage.has-photo .wrap { margin: 0 max(2.5rem, calc((100vw - 76rem) / 2)) 0 auto; }
+  .view-stage.has-photo .q-card { box-shadow: 0 24px 60px rgba(0,0,0,.28); }
 }
 
 @media (prefers-reduced-motion: reduce) {
