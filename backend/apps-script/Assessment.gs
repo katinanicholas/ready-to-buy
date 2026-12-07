@@ -312,7 +312,7 @@ var Assessment = (function () {
   var PAYMENT_LINE = {
     A: 'Keep your monthly number front and center. Make sure it includes property taxes, homeowners insurance, and flood insurance where required.',
     B: 'Check your general number against the full monthly cost: principal, interest, property taxes, insurance, and any HOA dues.',
-    C: 'The full monthly cost includes principal, interest, property taxes, homeowners insurance, flood insurance where required, and any HOA dues. Katina can walk through it with you.',
+    C: 'The full monthly cost includes principal, interest, property taxes, homeowners insurance, flood insurance where required, and any HOA dues. Katina\'s roadmap breaks down each part of that payment.',
     D: 'Pick a monthly payment that feels comfortable before you look at prices. Include property taxes and insurance, not just the loan.'
   };
 
@@ -328,7 +328,7 @@ var Assessment = (function () {
     A: "You know the main costs. Next, put real numbers to them for the price range you're considering.",
     B: 'Get a clear picture of the main costs: down payment, closing costs, and cash to keep in reserve.',
     C: 'Upfront cash is a common worry. Down payment requirements vary by loan type, and some buyers may be eligible for assistance programs. A lender can review the options with you.',
-    D: 'Start with the basics: down payment, closing costs, inspections, and reserves. Katina can walk you through what each one covers.'
+    D: 'Start with the basics: down payment, closing costs, inspections, and reserves. Katina\'s roadmap explains what each one covers.'
   };
 
   var FACTS_LENDER_LINE = {
@@ -375,8 +375,8 @@ var Assessment = (function () {
     A: 'Katina will send you her step-by-step homebuying roadmap, starting with how to find a monthly payment that fits your budget. From there, a lender can confirm your numbers, and Katina can connect you with one.',
     B: 'Katina will send you her step-by-step homebuying roadmap, including the main loan types and how each one works. A lender can review which loans and down payment assistance programs fit your situation, and Katina can connect you with one.',
     C: 'Katina will send you her step-by-step homebuying roadmap, which explains each stage of buying a home, from financing to closing day.',
-    D: 'Your next step is a strategy call, where Katina learns the features you need and the budget you have in mind, then sets up a home search built around both.',
-    E: 'Your next step is a strategy call, where Katina reviews your results with you and turns them into a step-by-step plan built around your timeline.'
+    D: 'Katina will send you her step-by-step homebuying roadmap, which shows where your home search fits in the process. When you are ready, she can set up a search built around your needs and budget.',
+    E: 'Katina will send you her step-by-step homebuying roadmap, which lays out each stage of buying a home in order. A strategy call can then turn your results into a plan built around your timeline.'
   };
 
   var DRIVER_LABEL = {
