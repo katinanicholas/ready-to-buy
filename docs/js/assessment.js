@@ -132,7 +132,7 @@ var Assessment = (function () {
       id: 'prepare',
       name: 'Prepare with Purpose',
       summary: 'May benefit from preparation before buying.',
-      explanation: 'Based on your answers, you may benefit from some preparation. Start by speaking with a mortgage lender to understand financing, and a Realtor to build a plan that fits your goals.'
+      explanation: 'Based on your answers, you may benefit from some preparation. Start by speaking with a mortgage lender to understand financing, and a REALTOR® to build a plan that fits your goals.'
     }
   };
 
@@ -366,16 +366,16 @@ var Assessment = (function () {
     A: 'Only a lender can determine what you qualify for. A conversation now shows where you stand and what, if anything, to work on first.',
     B: 'Upfront costs include the down payment, closing costs, and reserves. Requirements vary by loan type, and some buyers may be eligible for assistance programs. A lender can review options with you.',
     C: "Comfortable is about the full monthly payment, not just the price. Principal, interest, taxes, insurance, and any HOA dues all count.",
-    D: 'The process has clear stages: financing, search, offer, inspection, and closing. Katina can walk you through each one before you need it.',
+    D: 'The process has clear stages: financing, search, offer, inspection, and closing. Knowing each one ahead of time makes every decision clearer.',
     E: 'No major concerns is a strong place to start. Keep the momentum by setting clear priorities.'
   };
 
   var HELP_GUIDANCE = {
-    A: "Katina can help you map a price range around a payment you're comfortable with, and connect you with a lender to confirm it.",
-    B: 'Katina can connect you with a lender to review loan types and any down payment assistance programs you may be eligible to explore.',
-    C: 'Katina can walk you through each step, from the first showing to closing day.',
-    D: 'Katina can set up a home search around your needs and budget.',
-    E: 'Katina can help you build a step-by-step plan toward homeownership.'
+    A: 'Katina will send you her step-by-step homebuying roadmap, starting with how to find a monthly payment that fits your budget. From there, a lender can confirm your numbers, and Katina can connect you with one.',
+    B: 'Katina will send you her step-by-step homebuying roadmap, including the main loan types and how each one works. A lender can review which loans and down payment assistance programs fit your situation, and Katina can connect you with one.',
+    C: 'Katina will send you her step-by-step homebuying roadmap, which explains each stage of buying a home, from financing to closing day.',
+    D: 'Your next step is a strategy call, where Katina learns the features you need and the budget you have in mind, then sets up a home search built around both.',
+    E: 'Your next step is a strategy call, where Katina reviews your results with you and turns them into a step-by-step plan built around your timeline.'
   };
 
   var DRIVER_LABEL = {
