@@ -42,12 +42,12 @@
     var parts = [];
     parts.push((cfg.AGENT_LICENSED_NAME || 'Katina') + ', licensed in ' + (cfg.LICENSE_STATE || 'Mississippi') +
       (cfg.LICENSE_NUMBER ? ', License ' + cfg.LICENSE_NUMBER : '') + '.');
-    parts.push('Brokerage: ' + (cfg.BROKERAGE_NAME || 'Epique Realty') +
-      (cfg.BROKERAGE_ADDRESS ? ', ' + cfg.BROKERAGE_ADDRESS : '') +
-      (cfg.BROKERAGE_PHONE ? ', ' + cfg.BROKERAGE_PHONE : '') + '.');
     if (cfg.AGENT_PHONE || cfg.AGENT_EMAIL) {
       parts.push('Contact: ' + [cfg.AGENT_PHONE ? 'Cell ' + cfg.AGENT_PHONE : '', cfg.AGENT_EMAIL || ''].filter(Boolean).join(', ') + '.');
     }
+    parts.push('Brokerage: ' + (cfg.BROKERAGE_NAME || 'Epique Realty') +
+      (cfg.BROKERAGE_ADDRESS ? ', ' + cfg.BROKERAGE_ADDRESS : '') +
+      (cfg.BROKERAGE_PHONE ? ', ' + cfg.BROKERAGE_PHONE : '') + '.');
     parts.push(A.DISCLAIMER);
     $('footer-disclosure').textContent = parts.join(' ');
     if (cfg.PRIVACY_URL) {

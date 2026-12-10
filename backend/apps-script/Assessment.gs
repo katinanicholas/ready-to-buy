@@ -33,8 +33,8 @@ var Assessment = (function () {
       prompt: 'When are you hoping to purchase a home?',
       options: [
         { id: 'A', text: 'Within the next 3 months.' },
-        { id: 'B', text: 'Within 3\u20136 months.' },
-        { id: 'C', text: 'Within 6\u201312 months.' },
+        { id: 'B', text: 'Within 3 to 6 months.' },
+        { id: 'C', text: 'Within 6 to 12 months.' },
         { id: 'D', text: 'More than a year from now.' },
         { id: 'E', text: "I am not sure yet." }
       ]

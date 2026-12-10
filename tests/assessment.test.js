@@ -28,7 +28,7 @@ test('approved wording is preserved (spot check every question)', () => {
   assert.equal(p[6], 'How much have you explored the types of homes or neighborhoods that would fit your needs?');
   assert.equal(p[7], "What is your biggest concern about buying a home right now?");
   assert.equal(p[8], 'What would help you feel more confident about buying a home?');
-  assert.equal(A.optionText('q2', 'B'), 'Within 3\u20136 months.');
+  assert.equal(A.optionText('q2', 'B'), 'Within 3 to 6 months.');
   assert.equal(A.optionText('q4', 'C'), 'I have concerns about my credit, savings, or debt.');
   assert.equal(A.optionText('q9', 'B'), 'Learning about financing and down payment assistance.');
 });
