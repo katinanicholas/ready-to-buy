@@ -24,7 +24,7 @@ window.APP_CONFIG = {
 
   // Footer and disclosure details. Confirm each before launch.
   AGENT_DISPLAY_NAME: 'Katina Bodden',
-  AGENT_TITLE: 'Realtor',
+  AGENT_TITLE: 'REALTOR®',
   AGENT_LICENSED_NAME: 'Katina Bodden',
   LICENSE_STATE: 'Mississippi',
   LICENSE_NUMBER: 'S-58840',

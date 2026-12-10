@@ -16,7 +16,7 @@ var REQUIRED_PROPS = ['NOTIFY_EMAIL', 'SCHEDULING_URL', 'WEB_APP_URL', 'SHEET_ID
 var DEFAULTS = {
   SENDER_NAME: 'Katina Bodden | Epique Realty',
   AGENT_DISPLAY_NAME: 'Katina Bodden',
-  AGENT_TITLE: 'Realtor',
+  AGENT_TITLE: 'REALTOR®',
   AGENT_LICENSED_NAME: '',
   LICENSE_STATE: 'Mississippi',
   LICENSE_NUMBER: '',
@@ -380,7 +380,7 @@ function unsubscribePage_(token) {
     }
   }
   var msg = ok
-    ? "You're unsubscribed. You won't get any more follow-up emails from this assessment."
+    ? "You are unsubscribed. You will not get any more follow-up emails from this assessment."
     : 'This unsubscribe link is not valid or has expired. Reply to any email from Katina and ask to be removed.';
   return HtmlService.createHtmlOutput(
     '<div style="font-family:Arial,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;color:#1D2726;line-height:1.6">' +

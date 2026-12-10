@@ -232,7 +232,7 @@ function renderFollowUpEmail(ctx) {
   var b = ctx.brand;
   var cta = Assessment.CTA;
   var subject = 'Questions about your Homebuyer Readiness Report?';
-  var body1 = 'I hope your Homebuyer Readiness Report gave you some clarity about your next steps. If you have questions or would like to explore your options, I\'d be happy to help.';
+  var body1 = 'I hope your Homebuyer Readiness Report gave you some clarity about your next steps. If you have questions or would like to explore your options, I would be happy to help.';
   var inner = '<tr><td style="padding:32px 28px 8px;">' +
     p_('Hi ' + esc_(ctx.firstName) + ',') +
     p_(esc_(body1)) +

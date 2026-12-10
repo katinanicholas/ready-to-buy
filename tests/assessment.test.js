@@ -26,7 +26,7 @@ test('approved wording is preserved (spot check every question)', () => {
   assert.equal(p[4], 'How much do you know about the costs involved in buying a home?');
   assert.equal(p[5], 'Have you thought about what monthly house payment would feel comfortable for you?');
   assert.equal(p[6], 'How much have you explored the types of homes or neighborhoods that would fit your needs?');
-  assert.equal(p[7], "What's your biggest concern about buying a home right now?");
+  assert.equal(p[7], "What is your biggest concern about buying a home right now?");
   assert.equal(p[8], 'What would help you feel more confident about buying a home?');
   assert.equal(A.optionText('q2', 'B'), 'Within 3\u20136 months.');
   assert.equal(A.optionText('q4', 'C'), 'I have concerns about my credit, savings, or debt.');
@@ -34,11 +34,11 @@ test('approved wording is preserved (spot check every question)', () => {
 });
 
 test('approved pathway explanations and CTA copy', () => {
-  assert.equal(A.PATHWAYS.ready.explanation, "Based on your answers, you're ready to start exploring your homebuying options. Next step, understand your purchasing power and make a plan that fits your goals.");
-  assert.equal(A.PATHWAYS.facts.explanation, "Based on your answers, you're interested in homeownership but may need more information before moving forward. Your next step is to understand financing options, potential costs, and what makes sense for you.");
+  assert.equal(A.PATHWAYS.ready.explanation, "Based on your answers, you are ready to start exploring your homebuying options. Next step, understand your purchasing power and make a plan that fits your goals.");
+  assert.equal(A.PATHWAYS.facts.explanation, "Based on your answers, you are interested in homeownership but may need more information before moving forward. Your next step is to understand financing options, potential costs, and what makes sense for you.");
   assert.equal(A.PATHWAYS.prepare.explanation, 'Based on your answers, you may benefit from some preparation. Start by speaking with a mortgage lender to understand financing, and a REALTOR® to build a plan that fits your goals.');
   assert.equal(A.CTA.label, 'Schedule a Strategy Call with Katina Bodden');
-  assert.equal(A.CTA.support, "Ready to take your next step? Let's discuss your results, answer your questions, and create a homebuying strategy that fits your goals.");
+  assert.equal(A.CTA.support, "Ready to take your next step? Let us discuss your results, answer your questions, and create a homebuying strategy that fits your goals.");
 });
 
 // ------------------------------------------------------------ validation
@@ -226,7 +226,7 @@ test('relocation and still-deciding notes appear from Q1', () => {
 });
 
 test('report copy never promises approval or assistance eligibility', () => {
-  const banned = [/you will qualify/i, /you qualify for (a|an|the) /i, /you are (pre)?approved for/i, /guarantee/i, /you are eligible/i, /you're eligible/i];
+  const banned = [/you will qualify/i, /you qualify for (a|an|the) /i, /you are (pre)?approved for/i, /guarantee/i, /you are eligible/i, /you are eligible/i];
   for (const a of allAnswerSets()) {
     if (Math.random() > 0.02) continue; // sample ~2% for speed
     const r = A.buildReport(a);

@@ -493,7 +493,7 @@
 
   var FAILURE_TEXT = {
     timeout: 'The request took too long. Check your connection, then try again.',
-    network: "The report couldn't reach the server. Check your connection, then try again.",
+    network: "The report could not reach the server. Check your connection, then try again.",
     rate_limited: 'A lot of reports went out in the last hour. Wait a few minutes, then try again.',
     quota: "Today's email limit was reached. Try again later today or tomorrow.",
     server: 'Something went wrong on the server. Try again in a minute.'
@@ -561,7 +561,7 @@
     status.className = 'delivery';
     if (mode === 'sent') {
       status.appendChild(para('Your personalized Homebuyer Readiness Report is on its way! Check your inbox for your results and recommended next steps.'));
-      status.appendChild(para("Don't see it in a few minutes? Check your spam or promotions folder.", 'fine'));
+      status.appendChild(para("If it does not arrive in a few minutes, check your spam or promotions folder.", 'fine'));
     } else if (mode === 'test') {
       status.classList.add('is-warning');
       status.appendChild(para('Test mode: email delivery is not connected yet. No email was sent and no lead was recorded. Your results are below.'));

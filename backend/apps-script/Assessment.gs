@@ -22,10 +22,10 @@ var Assessment = (function () {
       id: 'q1', multi: true, label: 'Motivation',
       prompt: 'What has you thinking about buying a home right now?',
       options: [
-        { id: 'A', text: "I'm tired of renting and want a place of my own." },
+        { id: 'A', text: "I am tired of renting and want a place of my own." },
         { id: 'B', text: 'I need a home that better fits my family or lifestyle.' },
-        { id: 'C', text: "I'm relocating or going through a life change." },
-        { id: 'D', text: "I'm exploring whether buying makes sense for me." }
+        { id: 'C', text: "I am relocating or going through a life change." },
+        { id: 'D', text: "I am exploring whether buying makes sense for me." }
       ]
     },
     {
@@ -36,17 +36,17 @@ var Assessment = (function () {
         { id: 'B', text: 'Within 3\u20136 months.' },
         { id: 'C', text: 'Within 6\u201312 months.' },
         { id: 'D', text: 'More than a year from now.' },
-        { id: 'E', text: "I'm not sure yet." }
+        { id: 'E', text: "I am not sure yet." }
       ]
     },
     {
       id: 'q3', label: 'Lender conversation',
       prompt: 'Have you spoken with a mortgage lender about buying a home?',
       options: [
-        { id: 'A', text: "Yes, I've been preapproved." },
-        { id: 'B', text: "Yes, but I haven't been preapproved." },
-        { id: 'C', text: "No, but I'm planning to." },
-        { id: 'D', text: "No, I'm not sure where to start." }
+        { id: 'A', text: "Yes, I have been preapproved." },
+        { id: 'B', text: "Yes, but I have not been preapproved." },
+        { id: 'C', text: "No, but I am planning to." },
+        { id: 'D', text: "No, I am not sure where to start." }
       ]
     },
     {
@@ -54,9 +54,9 @@ var Assessment = (function () {
       prompt: 'How comfortable are you with your current financial situation?',
       options: [
         { id: 'A', text: 'I feel financially prepared to buy a home.' },
-        { id: 'B', text: "I'm doing fairly well, but I have some questions." },
+        { id: 'B', text: "I am doing fairly well, but I have some questions." },
         { id: 'C', text: 'I have concerns about my credit, savings, or debt.' },
-        { id: 'D', text: "I'm not sure what my finances need to look like to buy." }
+        { id: 'D', text: "I am not sure what my finances need to look like to buy." }
       ]
     },
     {
@@ -64,9 +64,9 @@ var Assessment = (function () {
       prompt: 'How much do you know about the costs involved in buying a home?',
       options: [
         { id: 'A', text: 'I understand the down payment, closing costs, and other expenses.' },
-        { id: 'B', text: "I know a little, but I'd like a clearer picture." },
-        { id: 'C', text: "I'm concerned about how much money I'll need upfront." },
-        { id: 'D', text: "I'm not familiar with the costs involved." }
+        { id: 'B', text: "I know a little, but I would like a clearer picture." },
+        { id: 'C', text: "I am concerned about how much money I will need upfront." },
+        { id: 'D', text: "I am not familiar with the costs involved." }
       ]
     },
     {
@@ -74,30 +74,30 @@ var Assessment = (function () {
       prompt: 'Have you thought about what monthly house payment would feel comfortable for you?',
       options: [
         { id: 'A', text: 'Yes, I have a specific monthly amount in mind.' },
-        { id: 'B', text: "I have a general idea, but I'm not sure what's realistic." },
-        { id: 'C', text: "I've considered it, but I need help understanding the full monthly cost." },
-        { id: 'D', text: "No, I haven't thought about that yet." }
+        { id: 'B', text: "I have a general idea, but I am not sure what is realistic." },
+        { id: 'C', text: "I have considered it, but I need help understanding the full monthly cost." },
+        { id: 'D', text: "No, I have not thought about that yet." }
       ]
     },
     {
       id: 'q7', label: 'Homes and neighborhoods',
       prompt: 'How much have you explored the types of homes or neighborhoods that would fit your needs?',
       options: [
-        { id: 'A', text: "I know what I'm looking for and where." },
-        { id: 'B', text: "I have some preferences, but I'm still comparing options." },
-        { id: 'C', text: "I'm open to different homes and areas." },
-        { id: 'D', text: "I haven't explored that yet." }
+        { id: 'A', text: "I know what I am looking for and where." },
+        { id: 'B', text: "I have some preferences, but I am still comparing options." },
+        { id: 'C', text: "I am open to different homes and areas." },
+        { id: 'D', text: "I have not explored that yet." }
       ]
     },
     {
       id: 'q8', label: 'Biggest concern',
-      prompt: "What's your biggest concern about buying a home right now?",
+      prompt: "What is your biggest concern about buying a home right now?",
       options: [
         { id: 'A', text: 'Qualifying for a mortgage.' },
         { id: 'B', text: 'Having enough money saved.' },
         { id: 'C', text: 'Finding a home I can comfortably afford.' },
         { id: 'D', text: 'Understanding the buying process and making the right decisions.' },
-        { id: 'E', text: "I don't have any major concerns right now." }
+        { id: 'E', text: "I do not have any major concerns right now." }
       ]
     },
     {
@@ -121,13 +121,13 @@ var Assessment = (function () {
       id: 'ready',
       name: 'Ready to Explore',
       summary: 'Appears prepared to start exploring.',
-      explanation: "Based on your answers, you're ready to start exploring your homebuying options. Next step, understand your purchasing power and make a plan that fits your goals."
+      explanation: "Based on your answers, you are ready to start exploring your homebuying options. Next step, understand your purchasing power and make a plan that fits your goals."
     },
     facts: {
       id: 'facts',
       name: 'Get the Facts First',
       summary: 'Needs information about costs, financing, or process.',
-      explanation: "Based on your answers, you're interested in homeownership but may need more information before moving forward. Your next step is to understand financing options, potential costs, and what makes sense for you."
+      explanation: "Based on your answers, you are interested in homeownership but may need more information before moving forward. Your next step is to understand financing options, potential costs, and what makes sense for you."
     },
     prepare: {
       id: 'prepare',
@@ -139,7 +139,7 @@ var Assessment = (function () {
 
   var CTA = {
     label: 'Schedule a Strategy Call with Katina Bodden',
-    support: "Ready to take your next step? Let's discuss your results, answer your questions, and create a homebuying strategy that fits your goals."
+    support: "Ready to take your next step? Let us discuss your results, answer your questions, and create a homebuying strategy that fits your goals."
   };
 
   var DISCLAIMER = 'This assessment is for educational purposes only. It is not a loan application and does not determine mortgage eligibility, loan approval, or eligibility for down payment assistance. Only a licensed mortgage lender can determine loan qualification.';
@@ -216,7 +216,7 @@ var Assessment = (function () {
   // Information gaps (internal count):
   //   Q3 = D (not sure where to start with a lender)
   //   Q5 = C or D (upfront cost worry, or unfamiliar with costs)
-  //   Q6 = C or D (needs help with the full monthly cost, or hasn't thought about it)
+  //   Q6 = C or D (needs help with the full monthly cost, or has not thought about it)
   //   Q8 = D (biggest concern is understanding the process)
   //
   // "Still deciding" = Q2 = E (not sure on timing) AND Q1 is only D (exploring whether
@@ -296,10 +296,10 @@ var Assessment = (function () {
   // 5. Personalized report content
   // ---------------------------------------------------------------------------
   var LENDER_LINE = {
-    A: "You're preapproved. Confirm the amount still fits the monthly payment you're comfortable with, and note when the preapproval expires.",
-    B: "You've talked with a lender. Completing preapproval gives you a firm price range and shows sellers you're ready. Katina can help you decide when that step makes sense.",
+    A: "You are preapproved. Confirm the amount still fits the monthly payment you are comfortable with, and note when the preapproval expires.",
+    B: "You have talked with a lender. Completing preapproval gives you a firm price range and shows sellers you are ready. Katina can help you decide when that step makes sense.",
     C: 'When the timing is right, a lender can show what you can borrow. Katina can connect you with one.',
-    D: "Not sure where to start with a lender? That's what the strategy call is for. Katina can explain how preapproval works and connect you with a lender when you're ready."
+    D: "Not sure where to start with a lender? That is what the strategy call is for. Katina can explain how preapproval works and connect you with a lender when you are ready."
   };
 
   var HOME_LINE = {
@@ -311,8 +311,8 @@ var Assessment = (function () {
 
   var PAYMENT_LINE = {
     A: 'Keep your monthly number front and center. Make sure it includes property taxes, homeowners insurance, and flood insurance where required.',
-    B: 'Check your general number against the full monthly cost: principal, interest, property taxes, insurance, and any HOA dues.',
-    C: 'The full monthly cost includes principal, interest, property taxes, homeowners insurance, flood insurance where required, and any HOA dues. Katina\'s roadmap breaks down each part of that payment.',
+    B: 'Check your general number against the full monthly cost: principal, interest, property taxes, insurance, and any homeowners association dues.',
+    C: 'The full monthly cost includes principal, interest, property taxes, homeowners insurance, flood insurance where required, and any homeowners association dues. Katina\'s roadmap breaks down each part of that payment.',
     D: 'Pick a monthly payment that feels comfortable before you look at prices. Include property taxes and insurance, not just the loan.'
   };
 
@@ -325,7 +325,7 @@ var Assessment = (function () {
   };
 
   var COSTS_LINE = {
-    A: "You know the main costs. Next, put real numbers to them for the price range you're considering.",
+    A: "You know the main costs. Next, put real numbers to them for the price range you are considering.",
     B: 'Get a clear picture of the main costs: down payment, closing costs, and cash to keep in reserve.',
     C: 'Upfront cash is a common worry. Down payment requirements vary by loan type, and some buyers may be eligible for assistance programs. A lender can review the options with you.',
     D: 'Start with the basics: down payment, closing costs, inspections, and reserves. Katina\'s roadmap explains what each one covers.'
@@ -356,8 +356,8 @@ var Assessment = (function () {
   }
 
   var PLAN_LINE = {
-    A: "You're hoping to buy soon. Pick the one or two steps that matter most and start this month.",
-    B: "You're hoping to buy soon. Pick the one or two steps that matter most and start this month.",
+    A: "You are hoping to buy soon. Pick the one or two steps that matter most and start this month.",
+    B: "You are hoping to buy soon. Pick the one or two steps that matter most and start this month.",
     C: 'Your timeline gives you room. Break preparation into small monthly steps.',
     D: 'Your timeline gives you room. Break preparation into small monthly steps.',
     E: 'Set a target date, then work backward into small monthly steps.'
@@ -366,7 +366,7 @@ var Assessment = (function () {
   var CONCERN_GUIDANCE = {
     A: 'Only a lender can determine what you qualify for. A conversation now shows where you stand and what, if anything, to work on first.',
     B: 'Upfront costs include the down payment, closing costs, and reserves. Requirements vary by loan type, and some buyers may be eligible for assistance programs. A lender can review options with you.',
-    C: "Comfortable is about the full monthly payment, not just the price. Principal, interest, taxes, insurance, and any HOA dues all count.",
+    C: "Comfortable is about the full monthly payment, not just the price. Principal, interest, taxes, insurance, and any homeowners association dues all count.",
     D: 'The process has clear stages: financing, search, offer, inspection, and closing. Knowing each one ahead of time makes every decision clearer.',
     E: 'No major concerns is a strong place to start. Keep the momentum by setting clear priorities.'
   };
@@ -403,12 +403,12 @@ var Assessment = (function () {
     }
     var p = PRIORITY[preparationPriority(a)];
     var lenderNote = a.q3 === 'B'
-      ? " You've already talked with a lender. Ask what would move you toward preapproval."
+      ? " You have already talked with a lender. Ask what would move you toward preapproval."
       : '';
     return [
       { title: 'Identify your preparation priority', body: 'Your priority: ' + p.label.toLowerCase() + '. ' + p.line },
       { title: 'Create a manageable plan', body: PLAN_LINE[a.q2] },
-      { title: 'Explore lending options when appropriate', body: "A lender can review your situation and explain your options. Katina can connect you with one when you're ready." + lenderNote }
+      { title: 'Explore lending options when appropriate', body: "A lender can review your situation and explain your options. Katina can connect you with one when you are ready." + lenderNote }
     ];
   }
 

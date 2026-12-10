@@ -150,7 +150,7 @@ test('follow-up email uses approved draft, CTA, sender ID, and requires unsubscr
   const g = loadBackend();
   assert.throws(() => g.renderFollowUpEmail({ firstName: 'Jo', schedulingUrl: SCHED, unsubscribeUrl: '', brand }));
   const f = g.renderFollowUpEmail({ firstName: 'Jo', schedulingUrl: SCHED, unsubscribeUrl: 'https://script.google.com/x/exec?action=unsubscribe&t=1', brand });
-  assert.ok(f.text.includes("I hope your Homebuyer Readiness Report gave you some clarity about your next steps. If you have questions or would like to explore your options, I'd be happy to help."));
+  assert.ok(f.text.includes("I hope your Homebuyer Readiness Report gave you some clarity about your next steps. If you have questions or would like to explore your options, I would be happy to help."));
   assert.ok(f.text.startsWith('Hi Jo,'));
   assert.ok(f.html.includes(SCHED) && /Unsubscribe/.test(f.html) && f.html.includes('123 Main St'));
 });
@@ -258,7 +258,7 @@ test('consented follow-up: sent after due, suppressed when booked or unsubscribe
   g.processFollowUps();
   const followUps = m.sent.slice(before);
   assert.deepEqual(followUps.map((s) => s.to), ['yes@example.com']);
-  assert.match(followUps[0].body, /I'd be happy to help/);
+  assert.match(followUps[0].body, /I would be happy to help/);
   const statuses = m.rows.map((r) => r[col('Follow-up Status')]);
   assert.match(statuses[0], /^sent /);
   assert.equal(statuses[1], 'suppressed: on calendar');
